@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh Thư Store - AntiBand Panel</title>
+    <style>
+        :root {
+            --primary-color: #00ff88;
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --text-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 350px;
+            border: 1px solid #333;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #2a2a2a;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(0, 255, 136, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--primary-color);
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background-color: #00cc6e;
+            transform: translateY(-2px);
+        }
+
+        #status-message {
+            margin-top: 1.5rem;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary-color);
+            display: none; /* Ẩn mặc định */
+            border: 1px inset var(--primary-color);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Anti-Band System</h2>
+    
+    <div class="input-group">
+        <input type="text" id="user-id" placeholder="Nhập ID của bạn..." autocomplete="off">
+    </div>
+    
+    <button onclick="activateAntiBand()">Kích Hoạt Anti-Band</button>
+
+    <div id="status-message">
+        Chúc mừng bạn đã kích hoạt <strong>AntiBand 1 ngày</strong> thành công!
+    </div>
+</div>
+
+<script>
+    function activateAntiBand() {
+        const idInput = document.getElementById('user-id').value;
+        const message = document.getElementById('status-message');
+
+        if (idInput.trim() === "") {
+            alert("Vui lòng nhập ID trước khi kích hoạt!");
+            return;
+        }
+
+        // Hiện thông báo thành công
+        message.style.display = 'block';
+        
+        // Vô hiệu hóa nút sau khi bấm để tránh spam
+        const btn = document.querySelector('button');
+        btn.innerText = "Đã Kích Hoạt";
+        btn.style.backgroundColor = "#555";
+        btn.disabled = true;
+    }
+</script>
+
+</body>
+</html>
